@@ -24,6 +24,14 @@ Five studies on a soft, batch-varying material: a differentiable GPU simulator, 
 Pressing <b>70% → 8% → 53–60%</b> after sys-ID (best scripted: 42%) · <b>1.7 mm</b> grasp error at 0–300 ms camera latency
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<a href="projects/quadruped-hind-legs/"><img src="projects/quadruped-hind-legs/media/walk_getup_push.gif" width="100%"></a><br>
+<a href="projects/quadruped-hind-legs/"><b>Quadruped on its hind legs</b></a> <i>(simulation only)</i><br>
+ANYmal C walks on its hind legs, stays up when pushed, and gets back up after a fall. PPO in Isaac Lab, tested in MuJoCo.<br><br>
+<b>1030/1036</b> pushes of 1-2 m/s survived (one training seed; a second seed failed two other tests)
+</td>
+</tr>
 </table>
 
 ## Skills shown
