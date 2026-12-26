@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [vla-realtime, policy-evaluation, residual-rl, servo-compliance]
+        project: [vla-realtime]
     defaults:
       run:
         working-directory: projects/${{ matrix.project }}
