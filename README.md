@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml)
 
-**Allen (Changhao) Li** · MSc Systems and Control, TU Delft · [LinkedIn](https://www.linkedin.com/in/allen-li-767913163)
+**Allen Li** · MSc Systems and Control, TU Delft · [LinkedIn](https://www.linkedin.com/in/allen-li-767913163)
 
 Work in robot learning: VLA deployment, reinforcement and imitation learning, and learning on deformable objects.
 Learned policies are measured against strong baselines, and negative results are reported as they are.
