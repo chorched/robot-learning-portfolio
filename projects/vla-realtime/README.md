@@ -100,6 +100,18 @@ the same code runs the toy, the LIBERO study, or a real robot loop.
 - Same tasks and initial states across compared cells; success rates reported with Wilson intervals and
   differences with Newcombe intervals.
 
+## Moving targets
+
+![Two example pairs, without and with target prediction](media/moving_target.gif)
+
+*Simulation. Two example pairs, each with the same task, start and target path: at 0.05 m/s prediction helps, at 0.10 m/s it
+hurts. The pairs were picked as examples; the rates below cover all pairs.*
+
+A second study moved the target object. By the time a chunk runs, it aims at a place the object has left. Adding a
+constant-velocity Kalman prediction, fed with the true target position from the simulator, raised success from 0.16-0.17
+to 0.45-0.48 at 0.025-0.075 m/s (100 paired episodes per speed). At 0.10 m/s it lowered success from 0.40 to 0.17: the
+gripper circled above the target. A learned predictor tracked the target speed better, but did not improve grasping.
+
 ## Limits
 
 - Simulation only, no robot. Main grid: 3 LIBERO-Object tasks × 8 initial states (24 episodes per cell);

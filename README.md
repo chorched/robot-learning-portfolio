@@ -30,9 +30,9 @@ Five studies on a soft, batch-varying material: a differentiable GPU simulator, 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="projects/vla-realtime/"><img src="projects/vla-realtime/figures/timeline.png" width="100%"></a><br>
+<a href="projects/vla-realtime/"><img src="projects/vla-realtime/media/moving_target.gif" width="100%"></a><br>
 <a href="projects/vla-realtime/"><b>Real-time execution of a VLA policy</b></a> <i>(simulation)</i><br>
-SmolVLA on LIBERO with a slow GPU policy and a 20 Hz loop: chunk executors, the stale-action bug, what governs real-time success.<br><br>
+SmolVLA on LIBERO with a slow GPU policy and a 20 Hz loop: chunk executors, the stale-action bug, what governs real-time success. Clip: a moving target. Predicting its path raised success from 0.16-0.17 to 0.45-0.48 at 0.025-0.075 m/s, and lowered it from 0.40 to 0.17 at 0.10 m/s.<br><br>
 Success <b>0/24 → 15/24</b> after fixing the stale-action rule · 3 vs 10 denoising steps: <b>51/56 vs 17/56</b>
 </td>
 <td width="50%" valign="top">
