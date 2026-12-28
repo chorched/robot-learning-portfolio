@@ -19,6 +19,20 @@ The label "PUSH" in the clips appears at the moment of the push and stays for 0.
 
 A "push" is a sudden change of the body velocity, given in m/s. "Stay up" means that the robot did not fall and nothing but its hind feet touched the floor.
 
+### The same policies without the front-leg rule
+
+The two policies were also tested without the hand-written front-leg rule. The network weights are the same; only the rule is switched off. All numbers are from MuJoCo simulation.
+
+| Stayed up for 8 s after a push of 1-2 m/s | Training seed 1 | Training seed 2 |
+|---|---|---|
+| Without the rule, push set A | 520/524 = 99.2% | 512/524 = 97.7% |
+| Without the rule, push set B | 1032/1036 = 99.6% | 1005/1036 = 97.0% |
+| With the rule, push set B (the result above) | 1030/1036 = 99.4% | 1008/1036 = 97.3% |
+
+Set A has 1024 random pushes of 0-2 m/s and set B has 2048 different ones. Only the pushes of 1-2 m/s are scored: 524 in set A and 1036 in set B. Both seeds got the same pushes. Compare rows of the same set only.
+
+On set B the rule made no measurable difference to push survival: -0.2 points for seed 1 (95% interval -0.9 to 0.4) and +0.3 points for seed 2 (-1.1 to 1.6). Its purpose is to calm the front legs. The limits of seed 2 listed below still apply.
+
 ## How it works
 
 - Two policies, one for walking on the hind legs and one for getting up, trained with PPO in Isaac Lab and tested in MuJoCo, a different simulator. They use body motion and joint readings only, with no camera and no terrain map.
@@ -29,12 +43,13 @@ A "push" is a sudden change of the body velocity, given in m/s. "Stay up" means 
 ## Code
 
 `sim.py` has the robot, the walking network and the front-leg rule. `run_tests.py` repeats the two scored tests on the CPU,
-trial by trial. Both training seeds are in `policies/`, and every trial is in `results/`.
+trial by trial. Both training seeds are in `policies/`, and every trial is in `results/`, except those of push set A above.
 
 ```bash
 pip install -r requirements.txt
 python run_tests.py push              # 2048 pushes of 0-2 m/s; the 1036 of 1-2 m/s are scored; a few minutes
 python run_tests.py push --policy 2   # the second training seed
+python run_tests.py push --no-front-rule   # push set B without the front-leg rule
 python run_tests.py walk              # stand up and walk, 128 trials
 python play.py --trial 8              # watch the forward push of the clip in the MuJoCo viewer
 pytest tests
