@@ -1,8 +1,8 @@
 # Robot Learning Portfolio
 
-<img src="media/banner.gif" width="100%" alt="Two simulation clips. A quadruped walking on its hind legs is pushed at 1.9 m/s and stays up. A machine twists two dough strands into a rope.">
+<img src="media/banner_v2.gif" width="100%" alt="Three simulation clips. A quadruped is dropped on its back, rolls over and stands on two legs. A quadruped is pushed sideways at 1.5 m/s and stays up. Two controllers twist the same piece of dough: a published rule ends at 2.31 turns, a depth-image policy at 2.80, target 2.8.">
 
-<sub>Simulation only: recorded runs replayed in NVIDIA Isaac Sim, in its warehouse scene.</sub>
+<sub>Simulation only: recorded runs replayed in NVIDIA Isaac Sim, in its warehouse scene. Hind-leg walking: the better of two training seeds. The dough piece was picked because one method fails on it; a tuned hand-written rule also succeeds there (2.79 turns).</sub>
 
 [![tests](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml)
 
