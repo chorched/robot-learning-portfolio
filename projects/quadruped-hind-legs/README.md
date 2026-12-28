@@ -26,6 +26,23 @@ A "push" is a sudden change of the body velocity, given in m/s. "Stay up" means 
 - With this rule, the front feet move within 0.12 m during calm walking (median of 256 trials).
 - Pass limits and test seeds were fixed before each scored test, and each test was run once.
 
+## Code
+
+`sim.py` has the robot, the walking network and the front-leg rule. `run_tests.py` repeats the two scored tests on the CPU,
+trial by trial. Both training seeds are in `policies/`, and every trial is in `results/`.
+
+```bash
+pip install -r requirements.txt
+python run_tests.py push              # 2048 pushes of 0-2 m/s; the 1036 of 1-2 m/s are scored; a few minutes
+python run_tests.py push --policy 2   # the second training seed
+python run_tests.py walk              # stand up and walk, 128 trials
+python play.py --trial 8              # watch the forward push of the clip in the MuJoCo viewer
+pytest tests
+```
+
+Not included: the training code, the policy for getting up after a fall, and the robot meshes. The viewer therefore shows
+the collision shapes. The results are the same without the meshes. Another MuJoCo version can change single trials; the numbers above are from 3.15.0.
+
 ## Known limits
 
 - **One of two walking seeds passed.** The second seed stayed up in 1008/1036 = 97.3% of the same pushes, but it failed two other tests:
@@ -38,4 +55,4 @@ A "push" is a sudden change of the body velocity, given in m/s. "Stay up" means 
 
 ## Credits
 
-Robot model: ANYmal C from MuJoCo Menagerie, BSD 3-Clause, Copyright 2020 ANYbotics AG, used with the body inertia corrected. This project is not affiliated with ANYbotics.
+Robot model: ANYmal C from MuJoCo Menagerie, BSD 3-Clause, Copyright 2020 ANYbotics AG, used with the body inertia corrected and the meshes removed ([license](model/LICENSE)). This project is not affiliated with ANYbotics.

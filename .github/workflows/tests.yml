@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [vla-realtime]
+        project: [vla-realtime, quadruped-hind-legs]
     defaults:
       run:
         working-directory: projects/${{ matrix.project }}
@@ -19,6 +19,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
-      - run: pip install numpy matplotlib pytest
-      # simulator-dependent tests skip themselves when MuJoCo / gymnasium-robotics are absent
+      - run: pip install numpy matplotlib pytest mujoco
       - run: python -m pytest -q tests
