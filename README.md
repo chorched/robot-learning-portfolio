@@ -1,5 +1,9 @@
 # Robot Learning Portfolio
 
+<img src="media/banner.gif" width="100%" alt="Two simulation clips. A quadruped walking on its hind legs is pushed at 1.9 m/s and stays up. A machine twists two dough strands into a rope.">
+
+<sub>Simulation only: recorded runs replayed in NVIDIA Isaac Sim, in its warehouse scene.</sub>
+
 [![tests](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/chorched/robot-learning-portfolio/actions/workflows/tests.yml)
 
 **Allen Li** · MSc Systems and Control, TU Delft · [LinkedIn](https://www.linkedin.com/in/allen-li-767913163)
