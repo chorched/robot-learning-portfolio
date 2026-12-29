@@ -44,6 +44,8 @@ MPC tracks with <b>24–26%</b> lower RMSE than LQR/LQI
 </tr>
 </table>
 
+**Debugging notes:** [five bugs from the simulated robot projects](debugging-cases/): the symptom, my first guess, the test that found the cause, and what is still unexplained.
+
 ## Skills shown
 
 Robot learning: VLA deployment (SmolVLA, LeRobot, LIBERO), action chunking, PPO, domain
